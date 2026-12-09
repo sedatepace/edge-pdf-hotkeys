@@ -1,0 +1,39 @@
+name: 버그 신고
+description: 단축키가 안 듣거나 이상하게 동작할 때
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일이 있었나요?
+      description: 어떤 키를 눌렀고, 원래 기대한 동작과 실제 동작이 어떻게 달랐는지 적어 주세요.
+    validations:
+      required: true
+  - type: input
+    id: edge
+    attributes:
+      label: Edge 버전
+      description: 주소창에 edge://version 을 입력하면 맨 위에 나옵니다.
+      placeholder: 예) 142.0.3595.94
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 버전
+      description: 시작 > 설정 > 시스템 > 정보 > Windows 사양
+      placeholder: 예) Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Edge PDF Hotkeys 버전
+      description: 트레이 아이콘 오른쪽 클릭 > 정보
+      placeholder: 예) 0.1.0
+  - type: textarea
+    id: dump
+    attributes:
+      label: (선택) 버튼 ID 진단 결과
+      description: README 의 "문제 해결" 에 있는 tools/dump-edge-uia.ps1 출력 중 highlight / ink / erase 가 들어간 줄
+      render: text

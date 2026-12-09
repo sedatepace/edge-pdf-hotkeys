@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1080px; }
+  body {
+    background: #F7F6F2; color: #1F2329;
+    font-family: "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding: 104px 96px 0;
+  }
+  .icon { width: 112px; height: 112px; }
+  h1 { margin-top: 36px; font-size: 64px; font-weight: 800; letter-spacing: -1.5px; }
+  .lead { margin-top: 18px; font-size: 32px; color: #5B6270; letter-spacing: -0.5px; }
+  .keys { margin-top: 84px; display: flex; gap: 44px; }
+  .item { display: flex; flex-direction: column; align-items: center; }
+  .key {
+    width: 236px; height: 236px; border-radius: 40px; background: #fff;
+    border: 3px solid #D9DADF; box-shadow: 0 10px 0 #D9DADF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 132px; font-weight: 700; font-family: "Segoe UI", sans-serif; color: #1F2329;
+  }
+  .tool { margin-top: 44px; display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 700; }
+  .bar { width: 18px; height: 44px; border-radius: 9px; }
+  .again { margin-top: 12px; font-size: 24px; color: #8A909B; height: 30px; }
+  .foot { margin-top: auto; margin-bottom: 72px; font-size: 26px; color: #8A909B; }
+</style></head>
+<body>
+  <img class="icon" src="icon.png" alt="">
+  <h1>Edge PDF Hotkeys</h1>
+  <p class="lead">PDF 읽다가 숫자 하나로 도구를 바꿔요</p>
+  <div class="keys">
+    <div class="item"><div class="key">1</div>
+      <div class="tool"><span class="bar" style="background:#ECC315"></span>형광펜</div>
+      <div class="again">한 번 더 → 색 고르기</div></div>
+    <div class="item"><div class="key">2</div>
+      <div class="tool"><span class="bar" style="background:#586272"></span>펜</div>
+      <div class="again">한 번 더 → 색·속성</div></div>
+    <div class="item"><div class="key">3</div>
+      <div class="tool"><span class="bar" style="background:#A6AAB1"></span>지우개</div>
+      <div class="again"></div></div>
+  </div>
+  <p class="foot">Microsoft Edge PDF 뷰어 · Windows · 무료 · 설치 없음</p>
+</body></html>

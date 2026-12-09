@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 470px; }
+  body { background: #F7F6F2; color: #1F2329; font-family: "Malgun Gothic", "Segoe UI", sans-serif;
+         padding: 48px 30px 0; position: relative; word-break: keep-all; }
+  :root { --red: #E5322D; }
+  .head { display: flex; align-items: center; gap: 22px; padding: 0 30px; }
+  .head img { width: 64px; height: 64px; }
+  .head h1 { font-size: 46px; font-weight: 800; letter-spacing: -1px; }
+  .lead { margin-top: 20px; padding: 0 30px; font-size: 30px; color: #5B6270; line-height: 1.45; letter-spacing: -0.5px; }
+  .lead b { color: #1F2329; }
+
+  .shot { position: relative; margin-top: 0; width: 1020px; height: 150px; border-radius: 20px; overflow: hidden;
+          box-shadow: 0 2px 0 #E2E2E6, 0 12px 30px rgba(0,0,0,.07); background: #fff; }
+  .shot img { display: block; }
+  .box { position: absolute; top: 14px; height: 122px; border: 5px solid var(--red); border-radius: 18px; }
+  .box.dash { border-style: dashed; border-width: 4px; }
+  .num { position: absolute; top: -2px; width: 50px; height: 50px; border-radius: 25px; background: var(--red); color: #fff;
+         font: 800 30px/50px "Segoe UI", sans-serif; text-align: center; transform: translate(-50%, -30%); box-shadow: 0 0 0 4px #fff; }
+  .shot-wrap { position: relative; }
+  .pin { position: absolute; top: 162px; width: 4px; background: var(--red); border-radius: 2px; }
+
+  .labels { position: relative; height: 220px; }
+  .lab { position: absolute; top: 74px; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+  .lab .k { display: inline-block; min-width: 58px; padding: 0 14px; height: 58px; border-radius: 14px; background: #fff;
+            border: 3px solid #D9DADF; box-shadow: 0 5px 0 #D9DADF; font: 700 34px/52px "Segoe UI", sans-serif; }
+  .lab .t { margin-top: 18px; font-size: 32px; font-weight: 800; color: var(--red); }
+  .lab .s { margin-top: 6px; font-size: 22px; color: #6B717C; line-height: 1.4; }
+
+  .how { margin: 28px 30px 0; background: #fff; border-radius: 24px; padding: 40px 44px; box-shadow: 0 2px 0 #E8E8EC; }
+  .how h2 { font-size: 30px; font-weight: 800; margin-bottom: 26px; }
+  .step { display: flex; gap: 20px; align-items: flex-start; margin-top: 22px; }
+  .step .n { flex: none; width: 40px; height: 40px; border-radius: 20px; background: #1F2329; color: #fff;
+             font: 700 22px/40px "Segoe UI", sans-serif; text-align: center; margin-top: 2px; }
+  .step p { font-size: 26px; line-height: 1.5; color: #3A404A; letter-spacing: -0.3px; }
+  .step code { font-family: Consolas, monospace; font-size: 23px; background: #F1F1F3; padding: 2px 8px; border-radius: 6px; color: var(--red); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 44px; text-align: center; font-size: 24px; color: #8A909B; }
+</style></head>
+<body>
+
+  <div class="shot-wrap">
+    <div class="shot">
+      <img src="toolbar.png" width="1020" height="150" alt="Edge PDF 도구 막대">
+      <div class="box" style="left:190px; width:108px"></div>
+      <div class="box dash" style="left:304px; width:100px"></div>
+      <div class="box" style="left:410px; width:344px"></div>
+      <div class="box dash" style="left:758px; width:68px"></div>
+      <div class="box" style="left:876px; width:98px"></div>
+    </div>
+    <div class="num" style="left:220px">1</div>
+    <div class="num" style="left:440px">2</div>
+    <div class="num" style="left:905px">3</div>
+    <div class="pin" style="left:242px; height:70px"></div>
+    <div class="pin" style="left:352px; height:70px"></div>
+    <div class="pin" style="left:612px; height:70px"></div>
+    <div class="pin" style="left:790px; height:70px"></div>
+    <div class="pin" style="left:923px; height:70px"></div>
+  </div>
+
+  <div class="labels">
+    <div class="lab" style="left:176px"><span class="k">1</span><div class="t">형광펜</div></div>
+    <div class="lab" style="left:372px"><span class="k">1</span> <span style="font-size:22px;color:#6B717C">한 번 더</span><div class="t">색 고르기</div></div>
+    <div class="lab" style="left:600px"><span class="k">2</span><div class="t">펜 (그리기)</div></div>
+    <div class="lab" style="left:800px"><span class="k">2</span> <span style="font-size:22px;color:#6B717C">한 번 더</span><div class="t">색·속성</div></div>
+    <div class="lab" style="left:960px"><span class="k">3</span><div class="t">지우개</div></div>
+  </div>
+</body></html>

@@ -1,0 +1,42 @@
+# 배포 파일을 out/release 에 만든다. build.yml 의 빌드 확인과 Release 올리기가 함께 쓴다.
+name: package
+description: 포터블 zip 두 개, 설치 프로그램, 바로 실행하는 EXE, SHA256SUMS.txt 를 out/release 에 만든다
+outputs:
+  version:
+    description: v* 태그면 그 버전, 아니면 0.0.0-dev
+    value: ${{ steps.ver.outputs.version }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 8.0.x
+
+    - name: 버전 정하기
+      id: ver
+      shell: bash
+      run: |
+        if [[ "$GITHUB_REF" == refs/tags/v* ]]; then echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT";
+        else echo "version=0.0.0-dev" >> "$GITHUB_OUTPUT"; fi
+
+    # 설치 프로그램을 만드는 Inno Setup. 버전과 해시를 고정해 받은 파일이 바뀌면 빌드를 멈춘다.
+    # 시스템에 설치하지 않고 임시 폴더에 풀어서 쓴다.
+    - name: Inno Setup 받기
+      id: inno
+      shell: pwsh
+      env:
+        INNO_URL: https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe
+        INNO_SHA256: 8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0
+      run: |
+        $exe = Join-Path $env:RUNNER_TEMP 'innosetup.exe'
+        $dir = Join-Path $env:RUNNER_TEMP 'inno'
+        Invoke-WebRequest $env:INNO_URL -OutFile $exe
+        $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+        if ($hash -ne $env:INNO_SHA256) { throw "Inno Setup 해시가 다릅니다: $hash" }
+        Start-Process $exe -ArgumentList '/PORTABLE=1','/CURRENTUSER','/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$dir" -Wait
+        if (-not (Test-Path "$dir\ISCC.exe")) { throw 'ISCC.exe 가 없습니다.' }
+        "iscc=$dir\ISCC.exe" >> $env:GITHUB_OUTPUT
+
+    - name: 배포 파일 만들기
+      shell: pwsh
+      run: ./tools/package.ps1 -Version "${{ steps.ver.outputs.version }}" -Iscc "${{ steps.inno.outputs.iscc }}"

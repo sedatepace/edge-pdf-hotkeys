@@ -1,0 +1,55 @@
+# main 에 올라올 때마다 빌드를 확인하고,
+# v* 태그를 올리면 GitHub 에서 직접 빌드한 EXE 를 Release 로 올린다.
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+# 기본은 읽기만. Release 를 올리는 작업에만 쓰기 권한을 준다
+permissions:
+  contents: read
+
+jobs:
+  # 빌드 확인(main, PR). 만든 파일은 며칠 동안 실행 기록에서 받을 수 있다
+  build:
+    if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: pkg
+        uses: ./.github/actions/package
+
+      # 저장 한도에 걸려도 빌드 확인은 실패로 보지 않는다
+      - uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: EdgePdfHotkeys-${{ steps.pkg.outputs.version }}
+          path: out/release/*
+          retention-days: 3
+
+  # v* 태그: 같은 방법으로 만들어 Release 로 올린다
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: pkg
+        uses: ./.github/actions/package
+
+      - name: Release 올리기
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ steps.pkg.outputs.version }}"
+          # CHANGELOG.md 에서 "## [버전]" 다음 줄부터 다음 "## [" 전까지를 Release 설명으로 쓴다
+          notes=$(tr -d '\r' < CHANGELOG.md | awk -v h="## [$v]" 'index($0, h) == 1 {f=1; next} index($0, "## [") == 1 {f=0} f')
+          gh release create "$GITHUB_REF_NAME" out/release/* --title "v$v" --notes "$notes"

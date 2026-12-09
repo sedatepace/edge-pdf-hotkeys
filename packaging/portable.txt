@@ -1,0 +1,10 @@
+Edge PDF Hotkeys - 포터블
+
+이 파일이 EdgePdfHotkeys.exe 와 같은 폴더에 있으면 포터블로 동작합니다.
+
+- 설정(settings.json)을 이 폴더에 저장합니다. 폴더째 옮기거나 USB 에 담아도 설정이 따라갑니다.
+- 이 파일을 지우면 설정을 %APPDATA%\EdgePdfHotkeys 에 저장합니다.
+- 지울 때는 프로그램을 종료하고 이 폴더를 지우면 됩니다.
+  "Windows 시작 시 실행"을 켰다면 먼저 끄세요(레지스트리에 남는 것은 이 항목 하나뿐입니다).
+
+This file turns on portable mode: settings.json is kept next to EdgePdfHotkeys.exe.
